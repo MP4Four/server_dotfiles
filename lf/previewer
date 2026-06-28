@@ -1,0 +1,117 @@
+#!/bin/bash
+
+# File preview handler for lf with bwrap sandbox.
+
+REAL_SCRIPT_PATH=$(realpath "$0")
+
+# 如果没有传递特殊参数，说明是 lf 首次调用，直接拉起 bwrap 沙盒
+if [ "${1:-}" != "--sandbox" ]; then
+    set -uo pipefail
+
+    exec bwrap \
+     --ro-bind /usr/bin /usr/bin \
+     --ro-bind /usr/share /usr/share \
+     --ro-bind /usr/lib /usr/lib \
+     --ro-bind /usr/lib64 /usr/lib64 \
+     --symlink usr/bin /bin \
+     --symlink usr/bin /sbin \
+     --symlink usr/lib /lib \
+     --symlink usr/lib64 /lib64 \
+     --proc /proc \
+     --dev /dev  \
+     --ro-bind /etc /etc \
+     --ro-bind "$HOME" "$HOME" \
+     --ro-bind "$PWD" "$PWD" \
+     --unshare-all \
+     --new-session \
+     bash "$REAL_SCRIPT_PATH" --sandbox "$@"
+fi
+
+# ==============================================================================
+# 以下内容运行在安全的 Bubblewrap 沙盒中
+# ==============================================================================
+shift
+
+set -C -f
+IFS="$(printf '%b_' '\n')"; IFS="${IFS%_}"
+
+# 自动检测 bat 工具
+if command -V batcat >/dev/null 2>&1; then
+    BAT_CMD="batcat"
+elif command -V bat >/dev/null 2>&1; then
+    BAT_CMD="bat"
+else
+    BAT_CMD="cat"
+fi
+
+# 获取文件 Mime-Type
+MIME_TYPE="$(file --dereference --brief --mime-type -- "$1" 2>/dev/null)"
+
+case "$MIME_TYPE" in
+    text/troff)
+        man ./ "$1" | col -b
+        ;;
+
+    text/* | */xml | application/json | application/x-ndjson)
+        if [[ $(stat --printf="%s" "$1") -lt 1048576 ]]; then
+            $BAT_CMD --style=numbers --terminal-width "$(($4-2))" -f "$1"
+        else
+            echo "File too large to preview (> 1MB)"
+        fi
+        ;;
+
+    # ==========================================================================
+    # 核心增强：压缩文件预览分支
+    # ==========================================================================
+    application/zip | application/x-tar | application/x-bzip2 | application/x-gzip | application/gzip |\
+    application/x-7z-compressed | application/x-rar | application/x-xz)
+
+        echo "=== Archive Contents Preview ==="
+        file --brief -- "$1"
+        echo "------------------------------------------------------------"
+
+        # 策略 1：优先使用 7z (支持格式最全，显示最清晰)
+        if command -V 7z >/dev/null 2>&1; then
+            # 过滤掉 7z 的版权头尾信息，只保留核心文件列表
+            7z l -- "$1" | sed -n '/^---/,/^---/p' | sed '1d;$d'
+
+        # 策略 2：如果没有 7z，使用 als (来自 atool 工具包)
+        elif command -V als >/dev/null 2>&1; then
+            als -- "$1"
+
+        # 策略 3：标准原生工具兜底
+        else
+            case "$MIME_TYPE" in
+                application/x-tar | application/x-bzip2 | application/x-gzip | application/x-xz | application/gzip)
+                    tar -tvf "$1" 2>/dev/null | head -n 100
+                    ;;
+                application/zip)
+                    unzip -l "$1" 2>/dev/null | head -n 100
+                    ;;
+                *)
+                    echo "No suitable archive previewer (7z/atool/unzip) found inside sandbox."
+                    ;;
+            esac
+        fi
+        ;;
+
+    application/x-dosexec | application/x-executable | application/x-sharedlib | application/octet-stream)
+        file --brief -- "$1"
+        echo "------------------------------------------------------------"
+        if command -V xxd >/dev/null 2>&1; then
+            xxd -l 1024 -- "$1"
+        else
+            hexdump -C -n 1024 -- "$1" 2>/dev/null
+        fi
+        ;;
+
+    *)
+        file --brief -- "$1" 2>/dev/null
+        echo "------------------------------------------------------------"
+        if command -V xxd >/dev/null 2>&1; then
+            xxd -l 256 -- "$1"
+        else
+            hexdump -C -n 256 -- "$1" 2>/dev/null
+        fi
+        ;;
+esac

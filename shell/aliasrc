@@ -1,0 +1,9 @@
+alias cf='cd ~/.config' \
+	cdd='cd ~/Downloads' \
+	cfz='vim ~/.config/zsh/.zshrc' \
+	cfa='vim ~/.config/shell/aliasrc' \
+	ls='ls -F --color'
+
+alias e='vim'
+
+alias pacman='sudo pacman'

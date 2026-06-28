@@ -1,0 +1,30 @@
+clock_icon() {
+        # Get the current hour and minute
+        current_hour=$(date +%H)
+        current_minute=$(date +%M)
+
+        # Calculate the closest 30-minute interval
+        rounded_minute=$(( (current_minute + 15) / 30 * 30 ))
+        rounded_hour=$current_hour
+
+        # Adjust the hour if needed
+        if [ "$rounded_minute" -eq 60 ]; then
+          rounded_minute=0
+          rounded_hour=$((rounded_hour + 1))
+        fi
+
+        # Convert to 12-hour format
+        if [ "$rounded_hour" -ge 12 ]; then
+          am_pm="PM"
+          rounded_hour=$((rounded_hour - 12))
+        else
+          am_pm="AM"
+        fi
+        rounded_hour=$(printf "%02d" "$rounded_hour")
+        clock_emojis=("🕛" "🕧" "🕐" "🕜" "🕑" "🕝" "🕒" "🕞" "🕓" "🕟" "🕔" "🕠" "🕕" "🕡" "🕖" "🕢" "🕗" "🕣" "🕘" "🕤" "🕙" "🕥" "🕚" "🕦")
+        emoji_index=$((rounded_hour * 2 + rounded_minute / 30))
+        if [[ -n "$ZSH_VERSION" ]]; then
+                let emoji_index+=1
+        fi
+        echo -n ${clock_emojis[emoji_index]}
+}

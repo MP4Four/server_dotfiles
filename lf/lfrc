@@ -1,0 +1,79 @@
+set icons
+set rulerfmt  "%a| %p| \033[7;31m %m \033[0m| \033[7;33m %c \033[0m| \033[7;35m %s \033[0m| \033[7;36m %v \033[0m|f=`%f',| %d|  %i/%t  %P"
+set scrolloff 10
+set info size
+set dircounts
+# latest modified first
+set sortby time
+set reverse
+# set cursorpreviewfmt "\033[7;2m"
+set cursorpreviewfmt "\033[4m"
+# set promptfmt "\033[36m%d\033[33m%f"
+set preview true
+set previewer ~/.config/lf/previewer2
+set cleaner ~/.config/lf/cleaner
+
+
+# cmds/functions
+cmd open ${{
+    case $(file --mime-type "$(readlink -f $f)" -b) in
+	application/vnd.openxmlformats-officedocument.spreadsheetml.sheet) localc $fx ;;
+	image/vnd.djvu|application/pdf|application/octet-stream|application/postscript) setsid -f zathura $fx >/dev/null 2>&1 ;;
+        text/*|application/json|inode/x-empty) $EDITOR $fx;;
+	image/x-xcf) setsid -f gimp $f >/dev/null 2>&1 ;;
+	image/svg+xml) display -- $f ;;
+	image/*) rotdir $f | grep -i "\.\(png\|jpg\|jpeg\|gif\|webp\|tif\|ico\)\(_large\)*$" |
+		setsid -f sxiv -aio 2>/dev/null | while read -r file; do
+			[ -z "$file" ] && continue
+			lf -remote "send select \"$file\""
+			lf -remote "send toggle"
+		done &
+		;;
+	audio/*) mpv --audio-display=no $f ;;
+	video/*) setsid -f mpv $f -quiet >/dev/null 2>&1 ;;
+	application/pdf|application/vnd*|application/epub*) setsid -f zathura $fx >/dev/null 2>&1 ;;
+	application/pgp-encrypted) $EDITOR $fx ;;
+        *) for f in $fx; do setsid -f $OPENER $f >/dev/null 2>&1; done;;
+    esac
+}}
+
+# 替代原本的 ${{...}} 脚本块，利用原生 wincmd 动态调整比例，绝不报错
+cmd resize-ratios %{{
+    w=$(tput cols)
+    if [ "$w" -le 80 ]; then
+        lf -remote "send $id set preview false"
+        lf -remote "send $id set ratios 1:2"
+    elif [ "$w" -le 160 ]; then
+        lf -remote "send $id set preview true"
+        lf -remote "send $id set ratios 1:2:3"
+    else
+        lf -remote "send $id set preview true"
+        lf -remote "send $id set ratios 1:2:3:5"
+    fi
+}}
+
+cmd delete ${{
+	clear; tput cup $(($(tput lines)/3)); tput bold
+	set -f
+	printf "%s\n\t" "$fx"
+	printf "delete?[y/N]"
+	read ans
+	[ $ans = "y" ] && rm -rf -- $fx
+}}
+
+# Move up/down in the parent directory
+map J :updir; down; open
+map K :updir; up; open
+map e $less --mouse --RAW-CONTROL-CHARS -- "$f"
+map D delete
+
+# 实时更改标题栏 Change tab title just in time
+cmd on-cd &{{
+    lf -remote "send $id tty-write \"\033]0;$PWD\007\""
+}}
+
+# also run at startup
+on-cd
+
+# 挂载到窗口大小改变的钩子上，确保断开重连时自动平滑校准
+cmap <changed> resize-ratios

@@ -1,0 +1,142 @@
+#                                                                               
+#  lf - Pure Unicode Emoji Icons Configuration (No Fonts Required)
+#                                                                               
+
+# 核心文件类型与特殊文件 (Directories & Special Files)
+di 📁
+ow 📂
+fi 📄
+ln ⛓
+or ❌
+ex 🎯
+tw 🤝
+pi 📟
+so 🧦
+bd 💽
+cd 💿
+
+# 常见编程与脚本源码
+*.sh ⚙️
+*.bash ⚙️
+*.zsh ⚙️
+*.py 🐍
+*.go 🐹
+*.c 🇨
+*.cpp 🇨
+*.h 🇨
+*.cs ⚡
+*.java ☕
+*.js 🌐
+*.ts 🌐
+*.php 🐘
+*.rb 💎
+*.pl 🐪
+*.rs 🦀
+*.lua 🌙
+
+# 配置文件与数据交换
+*.json 📦
+*.yaml 🛠️
+*.yml 🛠️
+*.toml 🛠️
+*.xml 🛠️
+*.ini ⚙️
+*.conf ⚙️
+*.fstab 💾
+
+# 文本与纯文本文档
+*.txt 📄
+*.md 📝
+*.mom ✍
+*.me ✍
+*.ms ✍
+*.tex 📜
+*.log 📙
+*.bib 🎓
+*.ged 👪
+*.1 ℹ
+*.nfo ℹ
+*.info ℹ
+
+# 办公自动化与文档
+*.pdf 📕
+*.doc 📘
+*.docx 📘
+*.xls 🟢
+*.xlsx 🟢
+*.csv 📊
+*.ppt 📙
+*.pptx 📙
+
+# 图像与设计文件
+*.png 🖼️
+*.jpg 📸
+*.jpeg 📸
+*.jpe 📸
+*.webp 🖼️
+*.gif 🎞️
+*.bmp 🖼️
+*.ico 🎨
+*.svg 🎨
+*.tif 🖼️
+*.tiff 🖼️
+*.xcf 🖌
+
+# 音频多媒体
+*.mp3 🎵
+*.opus 🎵
+*.ogg 🎵
+*.m4a 🎵
+*.flac 🎼
+*.wav 🎼
+
+# 视频多媒体
+*.mp4 🎬
+*.mkv 🎬
+*.webm 🎬
+*.mpeg 🎬
+*.avi 🎬
+*.mov 🎬
+*.mpg 🎬
+*.wmv 🎬
+*.m4b 🎬
+*.flv 🎬
+
+# 压缩包与归档镜像
+*.zip 📦
+*.rar 📦
+*.7z 📦
+*.tar 📦
+*.gz 📦
+*.tar.gz 📦
+*.tgz 📦
+*.bz2 📦
+*.xz 📦
+*.iso 📀
+*.img 📀
+
+# 可执行与系统安装包
+*.exe 🪟
+*.msi 🪟
+*.deb 🐧
+*.rpm 🐧
+*.apk 🤖
+*.bin 🚀
+
+# 其他扩展名
+*.html 🌎
+*.css 🎨
+*.r 📊
+*.R 📊
+*.rmd 📊
+*.Rmd 📊
+*.m 📊
+*.z64 🎮
+*.v64 🎮
+*.n64 🎮
+*.gba 🎮
+*.nes 🎮
+*.gdi 🎮
+*.part 💔
+*.torrent 🔽
+*.gpg 🔒
