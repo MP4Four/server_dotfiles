@@ -41,6 +41,10 @@ filetype indent on
 set autoread
 au FocusGained,BufEnter * silent! checktime
 
+" Set unvisual character
+set list
+set listchars=tab:^>,trail:-
+
 " With a map leader it's possible to do extra key combinations
 " like <leader>w saves the current file
 let mapleader = ","
