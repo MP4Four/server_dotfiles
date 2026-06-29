@@ -1,12 +1,12 @@
-#                                                                               
-#  lf - Pure Unicode Emoji Icons Configuration (No Fonts Required)
-#                                                                               
+# ==============================================================================
+# lf - Pure Unicode Emoji Icons Configuration (Strict 2-Cell Width)
+# ==============================================================================
 
 # 核心文件类型与特殊文件 (Directories & Special Files)
 di 📁
 ow 📂
 fi 📄
-ln ⛓
+ln 🔗
 or ❌
 ex 🎯
 tw 🤝
@@ -16,14 +16,14 @@ bd 💽
 cd 💿
 
 # 常见编程与脚本源码
-*.sh ⚙️
-*.bash ⚙️
-*.zsh ⚙️
+*.sh 🚀
+*.bash 🚀
+*.zsh 🚀
 *.py 🐍
 *.go 🐹
-*.c 🇨
-*.cpp 🇨
-*.h 🇨
+*.c 💻
+*.cpp 💻
+*.h 💻
 *.cs ⚡
 *.java ☕
 *.js 🌐
@@ -36,27 +36,27 @@ cd 💿
 
 # 配置文件与数据交换
 *.json 📦
-*.yaml 🛠️
-*.yml 🛠️
-*.toml 🛠️
-*.xml 🛠️
-*.ini ⚙️
-*.conf ⚙️
+*.yaml 🎛️
+*.yml 🎛️
+*.toml 🎛️
+*.xml 🎛️
+*.ini 🔧
+*.conf 🔧
 *.fstab 💾
 
 # 文本与纯文本文档
 *.txt 📄
 *.md 📝
-*.mom ✍
-*.me ✍
-*.ms ✍
+*.mom ✍️
+*.me ✍️
+*.ms ✍️
 *.tex 📜
 *.log 📙
 *.bib 🎓
 *.ged 👪
-*.1 ℹ
-*.nfo ℹ
-*.info ℹ
+*.1 ℹ️
+*.nfo ℹ️
+*.info ℹ️
 
 # 办公自动化与文档
 *.pdf 📕
@@ -80,7 +80,7 @@ cd 💿
 *.svg 🎨
 *.tif 🖼️
 *.tiff 🖼️
-*.xcf 🖌
+*.xcf 🖌️
 
 # 音频多媒体
 *.mp3 🎵
