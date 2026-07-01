@@ -98,6 +98,7 @@ bindkey -M viins '^?' backward-delete-char                    # Insert 模式：
 bindkey -M viins '^d' delete-char-or-list                     # Insert 模式：Ctrl+D 触发删除或列出补全
 bindkey -M viins '^s' backward-word                           # Insert 模式：Ctrl+S 向左跳字
 bindkey -M viins '^f' forward-word                         # Insert 模式：Ctrl+F 向右跳字（能顺手吃下自动建议）
+bindkey -M viins '^w' backward-kill-word
 
 # 修复 Vim 视觉模式(visual)和普通模式(vicmd)下的物理 Delete 键删词逻辑
 bindkey -M vicmd  '^[[3~' vi-delete-char
